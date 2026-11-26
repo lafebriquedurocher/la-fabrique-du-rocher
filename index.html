@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>La Fabrique du Rocher — site prototype</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Lora:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm artisanal shop, confident and gourmand
+   IDEA: an open gift box of rochers on a Belle-Île sea
+   PICTURE: the coffret whose lid lifts on arrival, rochers popping in
+   COLOUR and TYPE: chocolate brown, cream, orange accent, ocean blue · Lora + Inter
+   LAYOUT: full e-shop, header to footer, cart drawer and product sheet */
+:root{color-scheme:light;--br:#3B2418;--br2:#2E1B12;--or:#D9773A;--cr:#F6EDE6;--cr2:#FBF6F1;--bl:#2F6E8E;--gr:#7C6C60}
+*{box-sizing:border-box;min-width:0;margin:0;padding:0}
+body{font:16px/1.55 Inter,system-ui,sans-serif;color:var(--br);background:#fff;overflow-x:clip}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+.wrap{max-width:1312px;margin:0 auto;padding:0 max(4vw,16px)}
+.top{background:var(--br);color:var(--cr);font-size:13px;text-align:center;height:36px;overflow:hidden;position:relative}
+.top span{position:absolute;inset:0;display:block;line-height:36px;text-align:center;transition:transform .5s,opacity .5s}
+.top b{color:#F3B98F}
+header{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid #EEE3D9}
+.hd{display:flex;align-items:center;justify-content:space-between;gap:20px;height:76px}
+.logo{font-family:Lora;font-weight:700;font-size:24px;line-height:1.1}
+.logo small{display:block;font:600 10px Inter;letter-spacing:3px;color:var(--or);margin-top:3px}
+nav{display:flex;gap:28px;font-size:15px;font-weight:500}
+nav a{color:inherit;text-decoration:none;padding:6px 0;border-bottom:2px solid transparent}
+nav a:hover,nav a.act{border-color:var(--or)}
+.cartb{position:relative;background:var(--br);color:#fff;border-radius:22px;padding:10px 18px;font-weight:600;min-height:44px}
+.cartb i{position:absolute;top:-6px;right:-6px;background:var(--or);min-width:22px;height:22px;border-radius:11px;font-style:normal;font-size:12px;display:flex;align-items:center;justify-content:center}
+.bump{animation:bump .45s}
+@keyframes bump{40%{transform:scale(1.25)}}
+.hero{background:linear-gradient(90deg,var(--cr2) 55%,#E6EFF3 55%);position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.1fr 1fr;align-items:center;min-height:540px;gap:30px}
+.kick{color:var(--or);font-weight:700;letter-spacing:2px;font-size:12px}
+h1{font-family:Lora;font-size:clamp(40px,5vw,64px);line-height:1.05;margin:16px 0 18px;text-wrap:balance}
+.lead{font-size:18px;color:#5B4A3E;max-width:520px}
+.btns{display:flex;gap:12px;margin-top:28px;flex-wrap:wrap}
+.b1{background:var(--br);color:#fff;padding:14px 26px;border-radius:30px;font-weight:600;min-height:48px;transition:transform .2s,background .2s}
+.b1:hover{transform:translateY(-2px);background:#57372A}
+.b2{border:2px solid var(--br);padding:12px 24px;border-radius:30px;font-weight:600;min-height:48px}
+.stage{position:relative;height:420px}
+.waves{position:absolute;left:-40px;right:-200px;bottom:0;height:160px}
+.waves path{animation:sway 6s ease-in-out infinite alternate}
+.waves path+path{animation-duration:8s}
+@keyframes sway{to{transform:translateX(-60px)}}
+.box{position:absolute;left:50%;top:50%;width:330px;height:300px;transform:translate(-40%,-50%)}
+.lid{position:absolute;left:-150px;top:-30px;width:290px;height:220px;background:var(--br);border-radius:12px;box-shadow:0 20px 30px rgba(0,0,0,.18);transform-origin:80% 80%;animation:lid 1.4s .3s cubic-bezier(.3,1.3,.5,1) both;display:flex;align-items:center;justify-content:center;flex-direction:column;color:var(--cr);font:700 26px/1.15 Lora;text-align:center;padding-right:110px}
+.lid em{font:600 10px Inter;font-style:normal;letter-spacing:3px;color:#F3B98F;margin-top:8px}
+@keyframes lid{from{transform:translate(120px,40px) rotate(0)}to{transform:rotate(-14deg)}}
+.tray{position:absolute;right:0;bottom:0;width:300px;height:240px;background:#E9D6C4;border:10px solid var(--or);border-radius:12px;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:16px;box-shadow:0 25px 40px rgba(59,36,24,.25)}
+.tray .r{animation:pop .5s cubic-bezier(.3,1.6,.5,1) both}
+@keyframes pop{from{transform:scale(0)}}
+.r{display:block;flex:none;border-radius:50%;aspect-ratio:1;position:relative;background:radial-gradient(circle at 35% 30%,#9A6A48,#4A2C1C 55%,#2E1B12);transition:opacity .3s,transform .3s}
+.r:after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 30% 40%,rgba(255,255,255,.18) 2px,transparent 3px),radial-gradient(circle at 45% 75%,rgba(0,0,0,.25) 3px,transparent 4px),radial-gradient(circle at 70% 30%,rgba(0,0,0,.25) 3px,transparent 4px)}
+.r.dentelle{background:radial-gradient(circle at 35% 30%,#D9A77E,#9C6A45 55%,#6E4529)}
+.r.cacahuete{background:radial-gradient(circle at 35% 30%,#FFF8EE,#EFDDC4 60%,#D9C0A0)}
+.r.pistache{background:radial-gradient(circle at 35% 30%,#C9D79A,#8EA35A 55%,#5E7236)}
+.r.coco{background:radial-gradient(circle at 35% 30%,#fff,#F2EBE1 60%,#D3C6B5)}
+.dim .r:not(.hit){opacity:.18;transform:scale(.85)}
+.reas{border-bottom:1px solid #EEE3D9}
+.reas .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;padding-block:22px}
+.reas div{display:flex;gap:12px;align-items:center;font-size:14px}
+.reas b{display:block;font-size:15px}
+.dot{flex:none;width:38px;height:38px;border-radius:50%;background:var(--cr);display:flex;align-items:center;justify-content:center;color:var(--or);font-weight:800}
+.band{padding:56px 0}
+.h2row{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:22px}
+h2{font-family:Lora;font-size:clamp(28px,3vw,38px);line-height:1.1}
+.chips{display:flex;gap:10px;margin-bottom:24px;flex-wrap:wrap}
+.chip{border:1.5px solid #E2D2C4;border-radius:22px;padding:9px 16px;font-size:14px;min-height:44px}
+.chip.on{background:var(--br);color:#fff;border-color:var(--br)}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
+.card{border-radius:16px;overflow:hidden;background:var(--cr2);border:1px solid #F0E5DB;transition:transform .25s,box-shadow .25s;text-align:left}
+.card:hover{transform:translateY(-6px);box-shadow:0 18px 30px rgba(59,36,24,.12)}
+.vis{height:230px;display:flex;align-items:center;justify-content:center;position:relative;width:100%}
+.tag{position:absolute;top:14px;left:14px;background:var(--or);color:#fff;font-size:12px;font-weight:700;padding:5px 10px;border-radius:12px}
+.bar{display:flex;gap:6px;background:var(--br);padding:9px;border-radius:8px}
+.bx{display:grid;gap:7px;background:#E9D6C4;border:7px solid var(--or);border-radius:8px;padding:10px}
+.info{padding:16px 18px 20px;background:#fff}
+.info h3{font-size:17px}
+.info p{font-size:13px;color:var(--gr)}
+.pr{display:flex;justify-content:space-between;align-items:center;margin-top:12px}
+.pr b{font-size:20px}
+.add{background:var(--br);color:#fff;border-radius:22px;padding:10px 18px;font-size:14px;font-weight:600;min-height:44px}
+.add:hover{background:var(--or)}
+.story{display:grid;grid-template-columns:1fr 1fr;border-radius:20px;overflow:hidden}
+.sea{background:var(--bl);position:relative;min-height:380px;overflow:hidden}
+.sea svg{position:absolute;inset:0;width:100%;height:100%}
+.boat{animation:sail 7s ease-in-out infinite}
+@keyframes sail{0%{offset-distance:0%}100%{offset-distance:100%}}
+.txtc{background:var(--cr);padding:clamp(28px,4vw,56px)}
+.txtc p{color:#5B4A3E;margin:14px 0 20px}
+.link{color:var(--or);font-weight:600}
+.b2b{background:var(--br);color:var(--cr);border-radius:20px;padding:40px clamp(24px,4vw,56px);display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.b2b h2{color:#fff;margin:8px 0}
+.b2b .b1{background:var(--or)}
+.nl{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.nl form{display:flex;gap:10px;flex-wrap:wrap}
+input,textarea{font:16px Inter;border:1.5px solid #D9C8B8;border-radius:24px;padding:12px 18px;min-height:46px;color:var(--br);background:#fff}
+footer{background:var(--br2);color:#CDBBAA;margin-top:56px}
+footer .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;padding-block:36px;font-size:14px}
+footer b{color:#fff;display:block;margin-bottom:8px}
+.demo{position:fixed;left:14px;bottom:14px;background:rgba(59,36,24,.9);color:#fff;font-size:12px;padding:6px 12px;border-radius:14px;z-index:5}
+/* overlays */
+.shade{position:fixed;inset:0;background:rgba(30,18,12,.45);opacity:0;pointer-events:none;transition:opacity .3s;z-index:40}
+.shade.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;height:100%;width:min(420px,100%);background:#fff;z-index:50;transform:translateX(100%);transition:transform .4s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column}
+.drawer.on{transform:none}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:20px 22px;border-bottom:1px solid #EEE3D9}
+.dh h3{font:700 22px Lora}
+.x{font-size:26px;width:44px;height:44px;border-radius:50%}
+.x:hover{background:var(--cr)}
+.db{flex:1;overflow:auto;padding:8px 22px}
+.it{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid #F0E5DB;font-size:13px;animation:slidein .35s both}
+@keyframes slidein{from{opacity:0;transform:translateX(30px)}}
+.th{flex:none;width:56px;height:56px;border-radius:10px;background:var(--cr);display:flex;align-items:center;justify-content:center}
+.it .g{flex:1}.it b{display:block;font-size:14px}
+.q{display:flex;align-items:center;gap:6px;margin-top:4px}
+.q button{width:28px;height:28px;border-radius:50%;background:var(--cr);font-weight:700}
+.prog{background:var(--cr);border-radius:12px;padding:12px;font-size:13px;margin:14px 0}
+.pbar{height:8px;background:#E7D7C8;border-radius:4px;margin-top:8px;overflow:hidden}
+.pbar i{display:block;height:100%;background:var(--or);transition:width .6s}
+.up{border:1.5px dashed var(--or);border-radius:12px;padding:10px 12px;display:flex;gap:10px;align-items:center;font-size:13px}
+.plus{background:var(--or);color:#fff;border-radius:16px;padding:8px 12px;font-weight:700;min-height:40px}
+.df{padding:16px 22px 22px;border-top:1px solid #EEE3D9}
+.tot{display:flex;justify-content:space-between;font-size:14px;margin:4px 0}
+.opt{display:flex;gap:10px;align-items:flex-start;border:1.5px solid #E2D2C4;border-radius:12px;padding:10px 12px;margin-bottom:8px;font-size:13px;width:100%;text-align:left}
+.opt.on{border-color:var(--br);background:var(--cr2)}
+.rad{flex:none;width:16px;height:16px;border-radius:50%;border:2px solid var(--br);margin-top:2px}
+.opt.on .rad{background:radial-gradient(circle,var(--br) 40%,transparent 45%)}
+.opt b{display:block}
+.modal{position:fixed;left:50%;top:50%;width:min(860px,94vw);max-height:92vh;overflow:auto;background:#fff;border-radius:20px;z-index:50;transform:translate(-50%,-46%) scale(.96);opacity:0;pointer-events:none;transition:all .3s}
+.modal.on{opacity:1;pointer-events:auto;transform:translate(-50%,-50%)}
+.pm{display:grid;grid-template-columns:1fr 1fr}
+.pm .vis{height:100%;min-height:420px;background:linear-gradient(180deg,var(--cr2),#E6EFF3)}
+.pm .in{padding:28px}
+.rec{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:10px 0}
+.rec div{text-align:center;font-size:11px}
+.rec .r{width:42px;margin:0 auto 4px}
+.rec .q{justify-content:center}
+.lbl{font-weight:700;font-size:14px;margin-top:14px}
+.small{font-size:12.5px;color:var(--gr)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,120px);background:var(--br);color:#fff;padding:12px 20px;border-radius:24px;z-index:60;transition:transform .35s;font-size:14px}
+.toast{visibility:hidden}.toast.on{transform:translate(-50%,0);visibility:visible}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
+.rv.in{opacity:1;transform:none}
+@media(max-width:900px){nav{display:none}.hero .wrap,.story,.pm{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.reas .wrap,footer .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{background:var(--cr2)}.stage{height:360px}}
+@media(max-width:520px){.grid{grid-template-columns:1fr}.box{transform:translate(-45%,-50%) scale(.8)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+
+.view{display:none}.view.on{display:block;animation:fade .45s both}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}}
+.logo{text-decoration:none;color:inherit}
+nav a{cursor:pointer}
+.pagehead{background:var(--cr2);border-bottom:1px solid #EEE3D9}
+.pagehead .wrap{padding-block:44px}
+.crumb{font-size:13px;color:var(--gr);margin-bottom:10px}
+.crumb a{color:var(--gr)}
+.pagehead p{color:#5B4A3E;max-width:640px;margin-top:10px;font-size:17px}
+.sub{font-family:Lora;font-size:26px;margin:40px 0 16px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.offer{border:1px solid #EEE3D9;border-radius:16px;padding:24px;background:#fff;display:flex;flex-direction:column;gap:8px}
+.offer.hl{border:2px solid var(--or);box-shadow:0 14px 28px rgba(217,119,58,.15)}
+.offer h3{font-family:Lora;font-size:22px}
+.offer .price{font-size:24px;font-weight:800}
+.offer ul{padding-left:18px;font-size:14px;color:#5B4A3E}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;counter-reset:s}
+.steps div{background:var(--cr2);border-radius:14px;padding:18px;font-size:14px}
+.steps div b{display:block;font-size:15px;margin-bottom:4px}
+.steps div:before{counter-increment:s;content:counter(s);display:flex;width:30px;height:30px;border-radius:50%;background:var(--br);color:#fff;align-items:center;justify-content:center;font-weight:700;margin-bottom:10px}
+.split{display:grid;grid-template-columns:1.2fr 1fr;gap:36px;align-items:start}
+.formc{background:var(--cr);border-radius:18px;padding:26px;display:grid;gap:10px}
+.formc input,.formc select,.formc textarea{width:100%;border-radius:12px}
+select{font:16px Inter;border:1.5px solid #D9C8B8;border-radius:12px;padding:12px 14px;min-height:46px;background:#fff;color:var(--br)}
+.pic{width:100%;border-radius:18px;display:block;border:1px solid #EEE3D9}
+.timeline{display:grid;gap:0;border-left:3px solid var(--or);margin-left:8px}
+.timeline div{padding:0 0 22px 22px;position:relative}
+.timeline div:before{content:"";position:absolute;left:-10px;top:4px;width:17px;height:17px;border-radius:50%;background:#fff;border:3px solid var(--or)}
+.timeline b{display:block;font-family:Lora;font-size:19px}
+.info3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:20px}
+.info3 div{background:var(--cr2);border-radius:14px;padding:18px;font-size:14px}
+.info3 b{display:block;font-size:15px;margin-bottom:4px}
+.slots{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0 14px}
+.slot{border:1.5px solid #E2D2C4;border-radius:12px;padding:10px 14px;font-size:14px;min-height:44px}
+.slot.on{background:var(--br);color:#fff;border-color:var(--br)}
+.slot.full{opacity:.4;text-decoration:line-through;cursor:not-allowed}
+.co{display:grid;grid-template-columns:1.4fr 1fr;gap:32px;align-items:start}
+.stepper{display:flex;gap:8px;margin-bottom:24px;flex-wrap:wrap}
+.stepper span{padding:8px 14px;border-radius:20px;background:var(--cr2);font-size:13px;font-weight:600;color:var(--gr)}
+.stepper span.on{background:var(--br);color:#fff}
+.stepper span.ok{background:#E7D7C8;color:var(--br)}
+.panel{border:1px solid #EEE3D9;border-radius:18px;padding:24px;display:grid;gap:12px}
+.recap{background:var(--cr2);border-radius:18px;padding:22px;position:sticky;top:96px}
+.recap .it{animation:none}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cardpay{display:grid;grid-template-columns:2fr 1fr 1fr;gap:10px}
+.note{font-size:12.5px;color:var(--gr);background:#FFF7EF;border:1px dashed #E9C7A9;border-radius:10px;padding:8px 12px}
+.big{font-family:Lora;font-size:clamp(34px,4vw,48px);line-height:1.1}
+.check{width:76px;height:76px;border-radius:50%;background:var(--or);color:#fff;font-size:38px;display:flex;align-items:center;justify-content:center;margin-bottom:18px;animation:pop .6s cubic-bezier(.3,1.6,.5,1) both}
+.subnav{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.mini{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
+.jar{width:64px;height:80px;border-radius:10px 10px 16px 16px;border:3px solid var(--br);position:relative}
+.jar:before{content:"";position:absolute;left:-6px;right:-6px;top:-14px;height:16px;border-radius:6px;background:var(--br)}
+.tab{width:120px;height:74px;border-radius:6px;background:linear-gradient(135deg,#5A3A28,#3B2418);display:grid;grid-template-columns:repeat(4,1fr);gap:3px;padding:6px}
+.tab i{background:rgba(255,255,255,.08);border-radius:2px}
+.tab span{grid-column:1/-1;background:var(--cr);color:var(--br);font:700 10px Inter;text-align:center;border-radius:3px;padding:2px}
+@media(max-width:900px){.grid3,.steps,.mini,.info3{grid-template-columns:repeat(2,minmax(0,1fr))}.split,.co{grid-template-columns:1fr}.recap{position:static}}
+@media(max-width:520px){.grid3,.steps,.mini,.info3,.row2,.cardpay{grid-template-columns:1fr}}
+
+.menu{display:none;width:44px;height:44px;border-radius:50%;background:var(--cr);align-items:center;justify-content:center}
+.menu span,.menu span:before,.menu span:after{display:block;width:18px;height:2px;background:var(--br);position:relative;content:""}
+.menu span:before{position:absolute;top:-6px}.menu span:after{position:absolute;top:6px}
+@media(max-width:900px){
+ .menu{display:flex}
+ .hd{position:relative}
+ nav{display:none;position:absolute;top:76px;left:0;right:0;background:#fff;flex-direction:column;gap:0;padding:8px max(4vw,16px) 16px;border-bottom:1px solid #EEE3D9;box-shadow:0 12px 20px rgba(59,36,24,.1)}
+ nav.open{display:flex}
+ nav a{padding:14px 0;border-bottom:1px solid #F0E5DB;font-size:17px}
+ .logo{font-size:20px}
+ .stage{height:330px}
+ .box{transform:translate(-30%,-50%) scale(.78)}
+ .vis{height:190px}
+ .demo{font-size:11px;left:8px;bottom:8px;padding:4px 10px}
+ .hero h1{margin-top:10px}
+}
+@media(max-width:520px){.box{transform:translate(-32%,-50%) scale(.68)}.cartb{padding:10px 14px}}
+</style></head><body>
+<div class="top" id="top"></div>
+<header><div class="wrap hd">
+  <a class="logo" href="#accueil">La Fabrique du Rocher<small>BELLE-ÎLE · PARIS</small></a>
+  <nav><a href="#rochers" data-nav="rochers">Nos rochers</a><a href="#entreprises" data-nav="entreprises">Entreprises</a><a href="#histoire" data-nav="histoire">Notre histoire</a><a href="#boutique" data-nav="boutique">La boutique</a></nav>
+  <div style="display:flex;gap:8px;align-items:center"><button class="menu" id="menu" aria-label="Menu" aria-expanded="false"><span></span></button><button class="cartb" id="cartb">Panier<i id="cnt">0</i></button></div>
+</div></header>
+
+<!-- ACCUEIL -->
+<div class="view" data-v="accueil">
+<section class="hero"><div class="wrap">
+  <div>
+    <div class="kick">Artisan chocolatier depuis plus de 25 ans</div>
+    <h1>Le rocher,<br>depuis Belle-Île.</h1>
+    <p class="lead">Un seul produit, perfectionné depuis plus de 25 ans dans notre atelier familial de Belle-Île-en-Mer. Praliné maison, chocolat noir, lait ou blanc : à offrir, ou à garder pour soi.</p>
+    <div class="btns"><button class="b1" data-open="c9">Composer mon coffret</button><a class="b2" href="#rochers" style="text-decoration:none;color:inherit;display:inline-flex;align-items:center">Voir la gamme</a></div>
+  </div>
+  <div class="stage">
+    <svg class="waves" viewBox="0 0 900 160" preserveAspectRatio="none"><path d="M0 70 Q110 40 220 70 T440 70 T660 70 T880 70 T1100 70 V160 H0Z" fill="#2F6E8E" opacity=".18"/><path d="M0 105 Q110 75 220 105 T440 105 T660 105 T880 105 T1100 105 V160 H0Z" fill="#2F6E8E" opacity=".3"/></svg>
+    <div class="box"><div class="lid">La Fabrique<br>du Rocher<em>COFFRET DE 9</em></div><div class="tray" id="tray"></div></div>
+  </div>
+</div></section>
+<section class="reas"><div class="wrap">
+  <div><span class="dot">✦</span><span><b>Fait main à Belle-Île</b>atelier familial depuis 25 ans</span></div>
+  <div><span class="dot">❄</span><span><b>Expédition isotherme</b>arrive intact, même l'été</span></div>
+  <div><span class="dot">⏱</span><span><b>Click &amp; collect en 2 h</b>boutique du haut Marais</span></div>
+  <div><span class="dot">✎</span><span><b>Message personnalisé</b>offert sur chaque coffret</span></div>
+</div></section>
+<section class="band"><div class="wrap">
+  <div class="h2row"><h2>Nos best-sellers</h2><a class="link" href="#rochers">Voir toute la gamme →</a></div>
+  <div class="grid" data-grid="rochers"></div>
+</div></section>
+<section class="band" style="padding-top:0"><div class="wrap split" style="align-items:center">
+  <img class="pic" src="img/boutique-interieur.jpg" alt="Intérieur de la boutique-atelier du haut Marais">
+  <div><div class="kick">Notre boutique à Paris</div><h2 style="margin:10px 0 14px">Goûter, voir, emporter</h2><p style="color:#5B4A3E">Dans le haut Marais, un rocher vous est offert dès l'entrée. Derrière la vitre de l'atelier, notre chocolatier enrobe les rochers sous vos yeux. Installez-vous pour un chocolat chaud, ou repartez avec votre coffret.</p><div class="btns"><a class="b1" href="#boutique" style="text-decoration:none;display:inline-flex;align-items:center">Découvrir la boutique</a></div></div>
+</div></section>
+<section class="band" style="padding-top:0"><div class="wrap"><div class="story">
+  <div class="sea" data-sea></div>
+  <div class="txtc"><div class="kick">Notre histoire</div><h2>Une île, une famille,<br>un rocher.</h2><p>Depuis plus de 25 ans, notre chocolaterie de Belle-Île prépare le même rocher, que nos clients emportent en souvenir de leurs vacances. Aujourd'hui, il vous attend toute l'année, livré chez vous ou dans notre boutique parisienne.</p><a class="link" href="#histoire">Découvrir notre histoire →</a></div>
+</div></div></section>
+<section><div class="wrap"><div class="b2b">
+  <div><div class="kick" style="color:#F3B98F">Entreprises &amp; CSE</div><h2>Des coffrets à votre image</h2><p>Étiquette à votre logo, carte message, livraison groupée ou individuelle · dès 50 coffrets</p></div>
+  <a class="b1" href="#entreprises" style="text-decoration:none;display:inline-flex;align-items:center">Découvrir l'offre entreprises</a>
+</div></div></section>
+<section class="band"><div class="wrap nl">
+  <div><h2 style="font-size:30px">Rejoignez le carnet de bord</h2><p class="small" style="font-size:15px;margin-top:6px">Nouvelles recettes, éditions limitées et -10 % sur votre première commande.</p></div>
+  <form data-form="nl"><input type="email" placeholder="Votre adresse e-mail" aria-label="E-mail" required><button class="b1">Je m'inscris</button></form>
+</div></section>
+</div>
+
+<!-- ROCHERS -->
+<div class="view" data-v="rochers">
+<section class="pagehead"><div class="wrap"><div class="crumb"><a href="#accueil">Accueil</a> › Nos rochers</div><h1 class="big">Nos rochers</h1><p>Cinq recettes, un seul savoir-faire. Choisissez un format, puis composez-le avec vos recettes préférées.</p></div></section>
+<section class="band"><div class="wrap">
+  <div class="chips" id="chips"></div>
+  <div class="grid" data-grid="rochers"></div>
+  <h2 class="sub">Tablettes &amp; tartinables</h2>
+  <div class="mini" data-grid="autres"></div>
+  <p class="small" style="margin-top:14px">Prix des tablettes et tartinables : hypothèses de l'équipe pour la maquette.</p>
+</div></section>
+</div>
+
+<!-- ENTREPRISES -->
+<div class="view" data-v="entreprises">
+<section class="pagehead"><div class="wrap"><div class="crumb"><a href="#accueil">Accueil</a> › Entreprises &amp; CSE</div><h1 class="big">Le cadeau gourmand qui porte votre message</h1><p>Coffrets de rochers personnalisés pour vos clients et vos salariés : fabriqués à la main en France, livrés où vous voulez.</p></div></section>
+<section class="band"><div class="wrap">
+  <div class="grid3">
+    <div class="offer"><div class="kick">Essentiel</div><h3>Coffret de 9</h3><div class="price">≈ 22 € HT</div><ul><li>Carte message personnalisée</li><li>Assortiment des 5 recettes</li><li>Dès 50 coffrets · délai 3 semaines</li></ul></div>
+    <div class="offer hl"><div class="kick">Signature · le plus choisi</div><h3>Coffret de 12</h3><div class="price">≈ 30 € HT</div><ul><li>Étiquette à votre logo</li><li>Choix des recettes</li><li>Dès 100 coffrets · délai 4 semaines</li></ul></div>
+    <div class="offer"><div class="kick">Sur-mesure</div><h3>Édition exclusive</h3><div class="price">Sur devis</div><ul><li>Recette ou coffret créé pour vous</li><li>Atelier team-building possible</li><li>Dès 300 coffrets · délai 6 à 8 semaines</li></ul></div>
+  </div>
+  <h2 class="sub">Comment ça marche</h2>
+  <div class="steps"><div><b>Votre brief</b>Nombre de coffrets, budget, date, message.</div><div><b>Échantillon et BAT</b>Vous goûtez et validez l'étiquette.</div><div><b>Fabrication</b>À la main, dans nos ateliers.</div><div><b>Livraison</b>Groupée au bureau ou envoi individuel.</div></div>
+  <div class="split" style="margin-top:44px">
+    <div><h2 class="sub" style="margin-top:0">Pourquoi nos coffrets</h2><div class="info3" style="grid-template-columns:1fr;margin-top:0"><div><b>Fabriqué en France, à la main</b>Un cadeau qui a une histoire : celle d'un atelier familial de Belle-Île.</div><div><b>Facile pour les CSE</b>Une facture unique, des coffrets compatibles avec les budgets cadeaux par salarié.</div><div><b>Calendrier de fin d'année</b>Commandez en septembre-octobre pour une livraison fin novembre.</div></div></div>
+    <form class="formc" data-form="devis"><h3 style="font-family:Lora;font-size:22px">Demander un devis</h3><input placeholder="Entreprise" required><input placeholder="Nom et prénom" required><input type="email" placeholder="E-mail professionnel" required><div class="row2"><select aria-label="Gamme"><option>Essentiel</option><option selected>Signature</option><option>Sur-mesure</option></select><input type="number" min="50" placeholder="Nb de coffrets" required></div><textarea rows="3" placeholder="Message, date souhaitée…"></textarea><button class="b1">Envoyer ma demande</button></form>
+  </div>
+</div></section>
+</div>
+
+<!-- HISTOIRE -->
+<div class="view" data-v="histoire">
+<section class="pagehead"><div class="wrap"><div class="crumb"><a href="#accueil">Accueil</a> › Notre histoire</div><h1 class="big">Une île, une famille, un rocher</h1><p>Entre Quiberon et l'océan, à Belle-Île-en-Mer, un artisan chocolatier prépare le même rocher depuis plus de 25 ans.</p></div></section>
+<section class="band"><div class="wrap split">
+  <div class="sea" data-sea style="border-radius:18px;min-height:420px"></div>
+  <div><div class="timeline">
+    <div><b>Depuis plus de 25 ans</b>L'atelier familial de Belle-Île crée le rocher. Les vacanciers en repartent avec des boîtes entières.</div>
+    <div><b>Plus de 35 ans de métier</b>Pâtisserie, boulangerie, chocolat : le savoir-faire d'un artisan, garant de chaque recette.</div>
+    <div><b>Premières ventes hors de l'île</b>Norvège, Suède, Paris : le rocher séduit bien au-delà de Belle-Île.</div>
+    <div><b>2027 · La Fabrique du Rocher</b>La boutique en ligne, puis la boutique-atelier du haut Marais à Paris.</div>
+  </div><a class="b1" href="#boutique" style="text-decoration:none;display:inline-flex;align-items:center;margin-top:10px">Venir nous voir à Paris</a></div>
+</div></section>
+</div>
+
+<!-- BOUTIQUE -->
+<div class="view" data-v="boutique">
+<section class="pagehead"><div class="wrap"><div class="crumb"><a href="#accueil">Accueil</a> › La boutique</div><h1 class="big">Goûter, voir, emporter</h1><p>Notre boutique-atelier du haut Marais : un rocher offert à l'entrée, l'atelier derrière la vitre, et quelques tables pour un chocolat chaud.</p></div></section>
+<section class="band"><div class="wrap">
+  <img class="pic" src="img/boutique-facade.jpg" alt="Façade de la boutique La Fabrique du Rocher dans le haut Marais"><p class="small" style="margin-top:6px">Visuel d'ambiance de la future boutique.</p>
+  <div class="info3"><div><b>Adresse</b>Haut Marais, Paris 3e<br><span class="small">adresse exacte à venir</span></div><div><b>Horaires</b>Du mardi au dimanche, 10 h – 19 h<br><span class="small">horaires indicatifs</span></div><div><b>Sur place</b>Dégustation offerte · 8 places · click &amp; collect en 2 h</div></div>
+  <div class="split" style="margin-top:40px">
+    <img class="pic" src="img/boutique-interieur.jpg" alt="Intérieur de la boutique : atelier vitré, coin dégustation et mur des coffrets">
+    <div><h2 class="sub" style="margin-top:0">Atelier « Fabrique ton rocher »</h2><p style="color:#5B4A3E">1 h 30 avec notre chocolatier : tempérage, enrobage, et vous repartez avec votre coffret. 8 personnes maximum.</p><p style="font-weight:800;font-size:22px;margin:10px 0">45 € / personne</p>
+      <div class="slots" id="slots"></div>
+      <div class="row2"><select id="pers" aria-label="Nombre de personnes"><option>1 personne</option><option selected>2 personnes</option><option>3 personnes</option><option>4 personnes</option></select><button class="b1" data-book>Réserver</button></div>
+      <p class="small" id="bookmsg" style="margin-top:10px"></p></div>
+  </div>
+  <h2 class="sub">Le plan de la boutique</h2>
+  <img class="pic" src="img/plan.jpg" alt="Plan de la boutique">
+</div></section>
+</div>
+
+<!-- COMMANDE -->
+<div class="view" data-v="commande">
+<section class="band"><div class="wrap">
+  <div class="crumb"><a href="#accueil">Accueil</a> › Commande</div>
+  <div class="stepper" id="stepper"></div>
+  <div class="co"><div id="costep"></div><aside class="recap" id="recap"></aside></div>
+</div></section>
+</div>
+
+<!-- MERCI -->
+<div class="view" data-v="merci">
+<section class="band"><div class="wrap" style="max-width:760px;text-align:center;display:flex;flex-direction:column;align-items:center">
+  <div class="check">✓</div><h1 class="big">Merci, votre commande est confirmée !</h1>
+  <p id="merci" style="font-size:17px;color:#5B4A3E;margin:14px 0 24px"></p>
+  <div class="note">Prototype de démonstration : aucune commande ni aucun paiement réels.</div>
+  <div class="subnav"><a class="b1" href="#accueil" style="text-decoration:none">Retour à l'accueil</a><a class="b2" href="#boutique" style="text-decoration:none;color:inherit">Voir la boutique</a></div>
+</div></section>
+</div>
+
+<footer><div class="wrap">
+  <div><b>La Fabrique du Rocher</b>Boutique &amp; atelier · haut Marais, Paris 3e<br>Atelier historique · Belle-Île-en-Mer</div>
+  <div><b>Commander</b><a href="#rochers" style="color:inherit">Nos rochers</a><br>Click &amp; collect<br><a href="#entreprises" style="color:inherit">Offre entreprises</a></div>
+  <div><b>La maison</b><a href="#histoire" style="color:inherit">Notre histoire</a><br><a href="#boutique" style="color:inherit">La boutique-atelier</a><br>Ateliers « Fabrique ton rocher »</div>
+  <div><b>Nous suivre</b>Instagram · TikTok · Facebook</div>
+</div></footer>
+<div class="demo">Prototype de démonstration · aucune commande réelle</div>
+<div class="shade" id="shade"></div>
+<aside class="drawer" id="drawer" aria-label="Panier"><div class="dh"><h3>Votre panier</h3><button class="x" data-close>×</button></div><div class="db" id="db"></div><div class="df" id="df"></div></aside>
+<div class="modal" id="modal" role="dialog" aria-modal="true"></div>
+<div class="toast" id="toast"></div>
+
+<script>
+{
+const SH={classique:"classique",dentelle:"crêpe dentelle",pistache:"pistache",coco:"coco",cacahuete:"cacahuète"};
+const REC=[["classique","Classique praliné"],["dentelle","Crêpe dentelle"],["pistache","Pistache"],["coco","Coco"],["cacahuete","Beurre de cacahuète"]];
+const P={b4:{n:"La barre de 4",d:"4 rochers au choix · la pause gourmande",p:9,k:"bar",mix:["classique","dentelle","pistache","cacahuete"]},
+b6:{n:"La barre de 6",d:"6 rochers au choix · à partager",p:13,k:"bar",tag:"Best-seller",mix:["classique","dentelle","classique","pistache","coco","dentelle"]},
+c9:{n:"Le coffret de 9",d:"Assortiment des 5 recettes · cadeau idéal",p:22,k:"bx",c:3,mix:["classique","dentelle","pistache","coco","cacahuete","classique","pistache","dentelle","classique"]},
+c12:{n:"Le coffret de 12",d:"La collection complète · grandes occasions",p:28,k:"bx",c:4,tag:"Édition Noël",tc:"#2F6E8E",mix:["classique","dentelle","pistache","coco","dentelle","classique","cacahuete","pistache","classique","pistache","dentelle","coco"]},
+t1:{n:"Tablette praliné lisse",d:"Tablette fourrée · 100 g",p:8,k:"tab",l:"PRALINÉ"},
+t2:{n:"Tablette crémeux pistache",d:"Tablette fourrée · 100 g",p:9,k:"tab",l:"PISTACHE"},
+s1:{n:"Tartinable praliné",d:"Pot de 200 g",p:12,k:"jar",col:"linear-gradient(#C58B5C,#8A5A38)"},
+s2:{n:"Tartinable noisette croustillante",d:"Pot de 200 g",p:12,k:"jar",col:"linear-gradient(#A97A52,#6E4529)"}};
+const SEUIL=49,PORT=4.9;let cart=[],mode="cc",timer,step=1,slot=null;
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],eur=v=>v.toFixed(2).replace(".",",").replace(",00","")+" €";
+const rs=(m,w)=>m.map(c=>`<span class="r ${c}" data-rec="${c}" style="width:${w}px"></span>`).join("");
+function visu(id,w){const o=P[id];
+ if(o.k=="bar")return `<div class="bar">${rs(o.mix,w)}</div>`;
+ if(o.k=="bx")return `<div class="bx" style="grid-template-columns:repeat(${o.c},1fr)">${rs(o.mix,w)}</div>`;
+ if(o.k=="tab")return `<div class="tab" style="transform:scale(${w/40})">${"<i></i>".repeat(8)}<span>${o.l}</span></div>`;
+ return `<div class="jar" style="background:${o.col};transform:scale(${w/40})"></div>`}
+function thumb(id){const o=P[id];
+ if(o.k=="bx")return visu(id,o.c==4?7:9).replace('class="bx"','class="bx" style="padding:3px;border-width:3px;gap:2px;grid-template-columns:repeat('+o.c+',1fr)"');
+ if(o.k=="bar")return visu(id,7).replace('class="bar"','class="bar" style="padding:3px;gap:1px"');
+ return visu(id,17)}
+// top bar
+const msgs=["Livraison offerte dès <b>49 €</b> · expédition isotherme","Click &amp; collect en <b>2 h</b> dans notre boutique du haut Marais","Dégustation offerte en boutique · atelier visible derrière la vitre"];
+$("#top").innerHTML=msgs.map((m,i)=>`<span style="transform:translateY(${i?100:0}%);opacity:${i?0:1}">${m}</span>`).join("");
+let mi=0;setInterval(()=>{const s=[...$("#top").children];s[mi].style.cssText="transform:translateY(-100%);opacity:0";mi=(mi+1)%s.length;s[mi].style.cssText="transition:none;transform:translateY(100%);opacity:0";s[mi].offsetWidth;s[mi].style.cssText="transform:none;opacity:1"},3800);
+$("#tray").innerHTML=P.c9.mix.map((c,i)=>`<span class="r ${c}" style="animation-delay:${1.2+i*.08}s"></span>`).join("");
+// sea illustration
+const sea=`<svg viewBox="0 0 600 380" preserveAspectRatio="xMidYMid slice"><path d="M0 290 Q75 265 150 290 T300 290 T450 290 T600 290 V380 H0Z" fill="#fff" opacity=".12"/><path d="M0 325 Q75 300 150 325 T300 325 T450 325 T600 325 V380 H0Z" fill="#fff" opacity=".18"/><ellipse cx="200" cy="160" rx="135" ry="52" transform="rotate(-14 200 160)" fill="#E9D6C4"/><circle cx="300" cy="145" r="6" fill="#D9773A"/><text x="314" y="150" fill="#fff" font-size="14" font-family="Inter">l'atelier familial</text><path d="M300 160 C 380 210 440 240 560 250" stroke="#fff" stroke-width="2" stroke-dasharray="6 6" fill="none" opacity=".8"/><text x="430" y="275" fill="#fff" font-size="14" font-family="Inter">→ Paris, toute l'année</text><text x="200" y="350" fill="#fff" font-size="22" font-family="Lora" font-style="italic" text-anchor="middle">Belle-Île-en-Mer</text><g class="boat" style="offset-path:path('M300 160 C 380 210 440 240 560 250')"><path d="M-12 0 H12 L7 7 H-7Z" fill="#fff"/><path d="M0 0 V-16 L9 -2Z" fill="#F3B98F"/></g></svg>`;
+$$("[data-sea]").forEach(e=>e.innerHTML=sea);
+// grids
+const card=id=>{const o=P[id];return `<article class="card"><button class="vis" data-open="${id}" aria-label="Voir ${o.n}">${o.tag?`<span class="tag" style="${o.tc?"background:"+o.tc:""}">${o.tag}</span>`:""}${visu(id,o.k=="bar"&&o.mix.length>4?32:40)}</button><div class="info"><h3>${o.n}</h3><p>${o.d}</p><div class="pr"><b>${eur(o.p)}</b><button class="add" data-add="${id}">Ajouter</button></div></div></article>`};
+$$("[data-grid=rochers]").forEach(g=>g.innerHTML=["b4","b6","c9","c12"].map(card).join(""));
+$$("[data-grid=autres]").forEach(g=>g.innerHTML=["t1","t2","s1","s2"].map(card).join(""));
+$("#chips").innerHTML=`<button class="chip on" data-chip="">Toutes les recettes</button>`+REC.map(([k,l])=>`<button class="chip" data-chip="${k}">${l}</button>`).join("");
+// slots
+const SL=["Mer. 2 déc · 15 h","Sam. 5 déc · 10 h 30","Sam. 5 déc · 15 h","Dim. 6 déc · 11 h","Mer. 9 déc · 15 h"];
+$("#slots").innerHTML=SL.map((s,i)=>`<button class="slot ${i==1?"full":""}" data-slot="${i}" ${i==1?"disabled":""}>${s}${i==1?" · complet":""}</button>`).join("");
+// cart
+const sub=()=>cart.reduce((a,c)=>a+c.q*P[c.id].p,0),port=()=>mode=="cc"||sub()>=SEUIL?0:PORT;
+function add(id,detail){const ex=cart.find(c=>c.id==id&&!c.detail&&!detail);ex?ex.q++:cart.push({id,q:1,detail});render();const b=$("#cnt");b.classList.remove("bump");b.offsetWidth;b.classList.add("bump");toast(`${P[id].n} ajouté au panier`)}
+const lines=(edit)=>cart.map((c,i)=>`<div class="it"><div class="th">${thumb(c.id)}</div><div class="g"><b>${P[c.id].n}</b>${c.detail||P[c.id].d}${edit?`<div class="q"><button data-dec="${i}" aria-label="Retirer">−</button>${c.q}<button data-inc="${i}" aria-label="Ajouter">+</button></div>`:` · ×${c.q}`}</div><b>${eur(P[c.id].p*c.q)}</b></div>`).join("");
+const modes=()=>`<button class="opt ${mode=="cc"?"on":""}" data-mode="cc"><span class="rad"></span><span><b>Click &amp; collect · haut Marais</b>Prêt en 2 h · gratuit</span></button><button class="opt ${mode=="dom"?"on":""}" data-mode="dom"><span class="rad"></span><span><b>Livraison isotherme à domicile</b>2 à 3 jours · ${eur(PORT)}, offerte dès 49 €</span></button>`;
+const totals=()=>`<div class="tot"><span>Sous-total</span><span>${eur(sub())}</span></div><div class="tot"><span>Livraison</span><span>${port()?eur(port()):"Gratuit"}</span></div><div class="tot" style="font-weight:800;font-size:17px;margin:6px 0 12px"><span>Total</span><span>${eur(sub()+port())}</span></div>`;
+function render(){$("#cnt").textContent=cart.reduce((a,c)=>a+c.q,0);const left=Math.max(0,SEUIL-sub());
+ $("#db").innerHTML=cart.length?lines(1)+`<div class="prog">${left?`<b>Plus que ${eur(left)} pour la livraison offerte</b>`:`<b>Livraison offerte débloquée !</b>`}<div class="pbar"><i style="width:${Math.min(100,sub()/SEUIL*100)}%"></i></div></div>`+
+ (cart.some(c=>c.id=="b4")?"":`<p class="lbl" style="margin:6px 0 8px">Souvent achetés ensemble</p><div class="up"><div class="th" style="width:44px;height:44px">${thumb("b4")}</div><div style="flex:1"><b style="display:block">La barre de 4</b>Le petit cadeau de dernière minute</div><button class="plus" data-add="b4">+ 9 €</button></div>`)
+ :`<p class="small" style="padding:30px 0">Votre panier est vide. Laissez-vous tenter par un rocher !</p>`;
+ $("#df").innerHTML=modes()+totals()+`<button class="b1" style="width:100%" data-checkout ${cart.length?"":"disabled"}>Valider ma commande</button>`;
+ if(location.hash=="#commande")co()}
+const shade=$("#shade"),drawer=$("#drawer"),modal=$("#modal");
+const openD=()=>{modal.classList.remove("on");render();drawer.classList.add("on");shade.classList.add("on")};
+function closeAll(){drawer.classList.remove("on");modal.classList.remove("on");shade.classList.remove("on")}
+function toast(t){const e=$("#toast");e.textContent=t;e.classList.add("on");clearTimeout(timer);timer=setTimeout(()=>e.classList.remove("on"),1800)}
+// product sheet
+let comp={};
+function sheet(id){const o=P[id],compose=o.mix,max=compose?o.mix.length:0;comp={};compose&&o.mix.forEach(c=>comp[c]=(comp[c]||0)+1);
+ const draw=()=>{const tot=Object.values(comp).reduce((a,b)=>a+b,0),mix=REC.flatMap(([k])=>Array(comp[k]||0).fill(k));
+ const big=o.k=="bar"?`<div class="bar">${rs(mix,46)}</div>`:o.k=="bx"?`<div class="bx" style="grid-template-columns:repeat(${o.c},1fr);border-width:9px">${rs(mix,52)}</div>`:visu(id,90);
+ modal.innerHTML=`<div class="pm"><div class="vis">${big}</div><div class="in"><div style="display:flex;justify-content:space-between"><div class="kick">${o.k=="bx"?"Coffret cadeau":o.k=="bar"?"Barre de rochers":"Épicerie"}</div><button class="x" data-close style="margin:-12px -12px 0 0">×</button></div><h2>${o.n}</h2><p style="font-size:22px;font-weight:800;margin:4px 0">${eur(o.p)}</p><p class="small">Fait main à Belle-Île-en-Mer · contient lait, fruits à coque${compose?", arachide · se conserve 6 semaines":""}</p>`+
+ (compose?`<p class="lbl">Composez votre ${o.k=="bx"?"coffret":"barre"} <span class="small">(${tot} / ${max})</span></p><div class="rec">${REC.map(([k,l])=>`<div><span class="r ${k}"></span>${l.replace(" praliné","")}<div class="q"><button data-cm="${k}" aria-label="Moins">−</button><b>${comp[k]||0}</b><button data-cp="${k}" aria-label="Plus" ${tot>=max?"disabled style='opacity:.35'":""}>+</button></div></div>`).join("")}</div><p class="lbl">Message cadeau offert</p><input id="msg" style="width:100%;margin-top:6px" placeholder="Ex. : Joyeux anniversaire Maman !">`:`<p style="margin-top:14px;color:#5B4A3E">Dans la continuité du rocher : le même praliné maison, à tartiner ou à croquer.</p>`)+
+ `<button class="b1" style="width:100%;margin-top:18px;${compose&&tot<max?"opacity:.5":""}" data-sheetadd="${id}" ${compose&&tot<max?"disabled":""}>${compose&&tot<max?`Choisissez encore ${max-tot} rocher${max-tot>1?"s":""}`:"Ajouter au panier · "+eur(o.p)}</button></div></div>`};
+ sheet.draw=draw;draw();drawer.classList.remove("on");modal.classList.add("on");shade.classList.add("on")}
+// checkout
+function co(){const names=["Coordonnées","Réception","Paiement"];
+ $("#stepper").innerHTML=names.map((n,i)=>`<span class="${i+1==step?"on":i+1<step?"ok":""}">${i+1<step?"✓ ":""}${i+1}. ${n}</span>`).join("");
+ $("#recap").innerHTML=`<h3 style="font-family:Lora;font-size:22px;margin-bottom:6px">Récapitulatif</h3>${lines(0)}<div style="margin-top:12px">${totals()}</div><p class="small">Paiement sécurisé · carte, Apple Pay</p>`;
+ if(!cart.length){$("#costep").innerHTML=`<div class="panel"><h2>Votre panier est vide</h2><a class="b1" href="#rochers" style="text-decoration:none;justify-self:start">Voir nos rochers</a></div>`;return}
+ const S={1:`<div class="panel"><h2>Vos coordonnées</h2><div class="row2"><input placeholder="Prénom" aria-label="Prénom"><input placeholder="Nom" aria-label="Nom"></div><input type="email" placeholder="E-mail" aria-label="E-mail"><input placeholder="Téléphone" aria-label="Téléphone"><label class="small" style="display:flex;gap:8px;align-items:center"><input type="checkbox" checked style="min-height:auto">Créer mon compte « Carnet de bord » et cumuler mes tampons</label><button class="b1" data-step="2">Continuer</button></div>`,
+ 2:`<div class="panel"><h2>Réception</h2>${modes()}${mode=="cc"?`<label class="lbl" for="cr">Créneau de retrait au haut Marais</label><select id="cr"><option>Aujourd'hui · 16 h – 17 h</option><option>Aujourd'hui · 17 h – 19 h</option><option>Demain · 10 h – 12 h</option></select>`:`<input placeholder="Adresse" aria-label="Adresse"><div class="row2"><input placeholder="Code postal" aria-label="Code postal"><input placeholder="Ville" aria-label="Ville"></div><p class="note">Expédition isotherme : le colis arrive intact, même l'été.</p>`}<div class="row2"><button class="b2" data-step="1">Retour</button><button class="b1" data-step="3">Continuer</button></div></div>`,
+ 3:`<div class="panel"><h2>Paiement</h2><p class="note">Prototype : n'entrez pas de vraie carte, aucun paiement n'est effectué.</p><input placeholder="Numéro de carte (démo)" aria-label="Numéro de carte"><div class="cardpay"><input placeholder="Titulaire" aria-label="Titulaire"><input placeholder="MM/AA" aria-label="Expiration"><input placeholder="CVC" aria-label="CVC"></div><div class="row2"><button class="b2" data-step="2">Retour</button><button class="b1" data-pay>Payer ${eur(sub()+port())}</button></div></div>`};
+ $("#costep").innerHTML=S[step]}
+// router
+function route(){const v=(location.hash||"#accueil").slice(1),ok=$(`[data-v="${v}"]`)?v:"accueil";
+ $$(".view").forEach(e=>e.classList.toggle("on",e.dataset.v==ok));$$("nav a").forEach(a=>a.classList.toggle("act",a.dataset.nav==ok));
+ if(ok=="commande")co();closeAll();window.scrollTo({top:0})}
+addEventListener("hashchange",route);
+document.addEventListener("click",e=>{const t=e.target.closest("button");if(!t)return;const d=t.dataset;
+ if(d.add){add(d.add);if(drawer.classList.contains("on"))render()}
+ else if(d.open)sheet(d.open);
+ else if(d.close!==undefined)closeAll();
+ else if(t.id=="cartb")openD();
+ else if(d.inc){cart[d.inc].q++;render()}
+ else if(d.dec){cart[d.dec].q--;if(!cart[d.dec].q)cart.splice(d.dec,1);render()}
+ else if(d.mode){mode=d.mode;render();if(location.hash=="#commande")co()}
+ else if(d.cp){comp[d.cp]=(comp[d.cp]||0)+1;sheet.draw()}
+ else if(d.cm){if(comp[d.cm])comp[d.cm]--;sheet.draw()}
+ else if(d.sheetadd){const m=$("#msg")?.value.trim(),txt=REC.filter(([k])=>comp[k]).map(([k])=>comp[k]+" "+SH[k]).join(", ");add(d.sheetadd,txt?"Composition : "+txt+(m?" · message cadeau":""):"");openD()}
+ else if(d.chip!==undefined){$$(".chip").forEach(c=>c.classList.toggle("on",c==t));$$(".card .vis").forEach(v=>{v.classList.toggle("dim",!!d.chip&&!!v.querySelector(".r"));v.querySelectorAll(".r").forEach(r=>r.classList.toggle("hit",r.dataset.rec==d.chip))})}
+ else if(d.checkout!==undefined){step=1;location.hash="commande";route()}
+ else if(d.step){step=+d.step;co();window.scrollTo({top:0,behavior:"smooth"})}
+ else if(d.pay!==undefined){const n="LFR-"+String(1000+Math.floor(Math.random()*9000)),tot=eur(sub()+port());$("#merci").innerHTML=mode=="cc"?`Commande <b>${n}</b> · ${tot}. Elle vous attend à la boutique du haut Marais dans 2 h : un rocher de dégustation vous y sera offert.`:`Commande <b>${n}</b> · ${tot}. Votre colis isotherme part demain de l'atelier ; vous recevrez le suivi par e-mail.`;cart=[];render();location.hash="merci"}
+ else if(d.slot){slot=SL[d.slot];$$(".slot").forEach(s=>s.classList.toggle("on",s==t));$("#bookmsg").textContent=""}
+ else if(d.book!==undefined){$("#bookmsg").innerHTML=slot?`<b style="color:var(--br)">Réservé : ${slot}, ${$("#pers").value}.</b> Un e-mail de confirmation serait envoyé (démo).`:"Choisissez d'abord un créneau."}
+});
+shade.addEventListener("click",closeAll);
+$("#menu").addEventListener("click",()=>{const n=$("nav"),o=n.classList.toggle("open");$("#menu").setAttribute("aria-expanded",o)});
+addEventListener("hashchange",()=>{$("nav").classList.remove("open");$("#menu").setAttribute("aria-expanded","false")});
+document.addEventListener("keydown",e=>{if(e.key=="Escape")closeAll()});
+document.addEventListener("submit",e=>{e.preventDefault();const f=e.target;
+ if(f.dataset.form=="nl")f.outerHTML=`<p style="font-weight:700">Bienvenue à bord ! Votre code -10 % : <span style="color:var(--or)">BELLEILE10</span> <span class="small">(démo)</span></p>`;
+ else f.innerHTML=`<h3 style="font-family:Lora;font-size:22px">Merci !</h3><p>Dans la vraie version, l'équipe B2B répondrait sous 24 h avec un devis et un échantillon. Ici, rien n'est envoyé : c'est un prototype.</p>`});
+render();route();
+}
+
+</script>
+</body></html>
