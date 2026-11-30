@@ -222,6 +222,27 @@ select{font:16px Inter;border:1.5px solid #D9C8B8;border-radius:12px;padding:12p
  .hero h1{margin-top:10px}
 }
 @media(max-width:520px){.box{transform:translate(-32%,-50%) scale(.68)}.cartb{padding:10px 14px}}
+.cfgwrap{margin-top:56px;scroll-margin-top:90px}
+.cfg{display:grid;grid-template-columns:1.35fr 1fr;gap:28px;margin-top:20px;align-items:start}
+.cfgL{background:var(--cr2);border:1px solid #EEE3D9;border-radius:18px;padding:22px}
+.cfgL input,.cfgL textarea,.cfgL select{width:100%;border-radius:12px}
+.cfgL input[type=checkbox]{width:auto;flex:none}
+.cfg3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:6px}.cfg2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}
+.cfg3 .opt,.cfg2 .opt{margin:0;background:#fff}
+.qty{display:flex;gap:12px;align-items:center;margin-top:6px}.qty input[type=range]{flex:1;accent-color:var(--or);min-height:auto;padding:0;border:0}.qty input[type=number]{width:96px;flex:none}
+.upl{display:flex;align-items:center;justify-content:center;border:1.5px dashed #D9B99B;border-radius:12px;min-height:44px;font-size:13px;font-weight:600;cursor:pointer;padding:6px 10px;text-align:center;background:#fff}
+.sw{display:flex;gap:8px;justify-content:flex-end}.sw button{width:30px;height:30px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1.5px #D9C8B8}.sw button.on{box-shadow:0 0 0 2.5px var(--or)}
+.cfgR{position:sticky;top:96px;border:1px solid #EEE3D9;border-radius:18px;padding:22px;background:#fff}
+.pv{display:grid;grid-template-columns:1.25fr 1fr;gap:12px;align-items:center;margin:8px 0 14px}
+.pvbox{position:relative;background:#E8D7C6;border-radius:12px;padding:10px;box-shadow:0 10px 24px rgba(59,36,24,.15)}
+.pvlid{border-radius:8px;color:#fff;text-align:center;padding:10px 8px 8px;margin-bottom:8px}.pvlid small{display:block;font-size:9px;letter-spacing:.12em;text-transform:uppercase;opacity:.8;margin-top:4px}
+.pvlab{background:#fff;color:var(--br);border-radius:6px;min-height:38px;display:flex;align-items:center;justify-content:center;font:700 14px Lora,serif;padding:4px 8px;overflow:hidden;word-break:break-word}.pvlab img{max-height:34px;max-width:100%;object-fit:contain}
+.pvtray{display:grid;gap:4px}.pvtray .r{width:100%;aspect-ratio:1;display:block}
+.pvcard{background:#FFFDF9;border:1px solid #EEE3D9;border-radius:8px;padding:10px;font:italic 13px/1.4 Lora,serif;transform:rotate(2deg);box-shadow:0 6px 14px rgba(59,36,24,.08)}.pvcard b{display:block;font:700 10px Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--or);margin-bottom:4px}
+.cfgdone{margin-top:20px;max-width:720px}
+@media(max-width:900px){.cfg{grid-template-columns:1fr}.cfgR{position:static}}
+@media(max-width:560px){.cfg3,.cfg2{grid-template-columns:1fr}}
+@media print{header,footer,.top,.demo,.toast,.view:not(.on),.pagehead,.grid3,.steps,.info3,.cfgwrap>.kick,.cfgwrap>h2,.cfgwrap>p,.b1,.b2,.sub{display:none!important}.cfgdone{border:0}}
 .lang{display:inline-flex;align-items:center;gap:2px;font-size:13px;font-weight:700;border:1.5px solid var(--br);border-radius:99px;padding:3px}
 .lang a,.lang b{padding:4px 9px;border-radius:99px;text-decoration:none;color:inherit;line-height:1}
 .lang b{background:var(--br);color:var(--cr)}
@@ -299,10 +320,9 @@ select{font:16px Inter;border:1.5px solid #D9C8B8;border-radius:12px;padding:12p
   </div>
   <h2 class="sub">How it works</h2>
   <div class="steps"><div><b>Your brief</b>Number of boxes, budget, date, message.</div><div><b>Sample and proof</b>You taste and approve the label.</div><div><b>Production</b>By hand, in our workshops.</div><div><b>Delivery</b>Grouped at the office or sent individually.</div></div>
-  <div class="split" style="margin-top:44px">
-    <div><h2 class="sub" style="margin-top:0">Why our boxes</h2><div class="info3" style="grid-template-columns:1fr;margin-top:0"><div><b>Handmade in France</b>A gift with a story: that of a family workshop on Belle-Île.</div><div><b>Easy for works councils</b>A single invoice, boxes that fit per-employee gift budgets.</div><div><b>Year-end calendar</b>Order in September–October for delivery in late November.</div></div></div>
-    <form class="formc" data-form="devis"><h3 style="font-family:Lora;font-size:22px">Request a quote</h3><input placeholder="Company" required><input placeholder="First and last name" required><input type="email" placeholder="Business e-mail" required><div class="row2"><select aria-label="Range"><option>Essential</option><option selected>Signature</option><option>Bespoke</option></select><input type="number" min="50" placeholder="No. of boxes" required></div><textarea rows="3" placeholder="Message, preferred date…"></textarea><button class="b1">Send my request</button></form>
-  </div>
+  <h2 class="sub">Why our boxes</h2>
+  <div class="info3"><div><b>Handmade in France</b>A gift with a story: that of a family workshop on Belle-Île.</div><div><b>Easy for works councils</b>A single invoice, boxes that fit per-employee gift budgets.</div><div><b>Year-end calendar</b>Order in September–October for delivery in late November.</div></div>
+  <div id="cfg" class="cfgwrap"></div>
 </div></section>
 </div>
 
@@ -359,7 +379,7 @@ select{font:16px Inter;border:1.5px solid #D9C8B8;border-radius:12px;padding:12p
 
 <footer><div class="wrap">
   <div><b>La Fabrique du Rocher</b>Shop &amp; workshop · upper Marais, Paris 3rd<br>Historic workshop · Belle-Île-en-Mer</div>
-  <div><b>Order</b><a href="#rochers" style="color:inherit">Our rochers</a><br>Click &amp; collect<br><a href="#entreprises" style="color:inherit">Business offer</a></div>
+  <div><b>Order</b><a href="#rochers" style="color:inherit">Our rochers</a><br><a href="#rochers" style="color:inherit">Click &amp; collect</a><br><a href="#entreprises" style="color:inherit">Business offer</a></div>
   <div><b>The house</b><a href="#histoire" style="color:inherit">Our story</a><br><a href="#boutique" style="color:inherit">The shop and workshop</a><br>“Make your rocher” workshops</div>
   <div><b>Follow us</b>Instagram · TikTok · Facebook</div>
 </div></footer>
@@ -481,6 +501,114 @@ document.addEventListener("submit",e=>{e.preventDefault();const f=e.target;
  else f.innerHTML=`<h3 style="font-family:Lora;font-size:22px">Thank you!</h3><p>In the real version, the B2B team would reply within 24 h with a quote and a sample. Here, nothing is sent: it is a prototype.</p>`});
 render();route();
 }
+
+</script>
+<script>
+// ---------- B2B configurator (FR / EN)
+(()=>{
+const EN=document.documentElement.lang=="en";
+const L=EN?{
+ h:"Build your corporate order",sub:"Choose your box, see the price change live, preview your label, and send your request in one go.",
+ s1:"1. Your box",s2:"2. Quantity",s3:"3. Your label",s4:"4. Delivery",s5:"5. Your details",
+ off:{ess:["Essential","Box of 9 · message card"],sig:["Signature","Box of 12 · label with your logo"],sur:["Bespoke","Exclusive recipe or box"]},
+ min:"Minimum",boxes:"boxes",unit:"Unit price",disc:"volume discount",recipes:"Recipes in the box",
+ comp:"Company name on the label",compPh:"e.g. Atelier Lumière",logo:"Add your logo (stays on your device)",col:"Label colour",
+ msg:"Message on the card",msgPh:"e.g. Thank you for this year together!",
+ grp:["Grouped delivery","to one address in Paris · free"],ind:["Individual shipping","to each recipient · +€6 excl. VAT per box"],
+ sample:"Send me a free sample box before I confirm",
+ name:"First and last name",mail:"Business e-mail",date:"Desired delivery date",
+ sum:"Your estimate",ht:"Total excl. VAT",ttc:"Total incl. VAT (20%)",per:"per box excl. VAT",ship:"Individual shipping",lead:"Lead time",weeks:"weeks",
+ earliest:"Earliest delivery",xmas:"For Christmas, order before 15 October.",onq:"indicative, final price on quote",
+ send:"Send my quote request",ok:"Request received!",ref:"Quote reference",okt:"In the real version, our B2B team would reply within 24 h with a detailed quote",oks:" and send your sample box",print:"Print or save as PDF",again:"Edit my request",
+ prev:"Preview",card:"Message card",need:"Please fill in your name and a business e-mail.",
+ fmt:v=>"€"+v.toLocaleString("en-GB",{minimumFractionDigits:v%1?2:0,maximumFractionDigits:2}),loc:"en-GB"
+}:{
+ h:"Composez votre commande entreprise",sub:"Choisissez votre coffret, voyez le prix évoluer en direct, prévisualisez votre étiquette et envoyez votre demande d'un coup.",
+ s1:"1. Votre coffret",s2:"2. Quantité",s3:"3. Votre étiquette",s4:"4. Livraison",s5:"5. Vos coordonnées",
+ off:{ess:["Essentiel","Coffret de 9 · carte message"],sig:["Signature","Coffret de 12 · étiquette à votre logo"],sur:["Sur-mesure","Recette ou coffret exclusif"]},
+ min:"Minimum",boxes:"coffrets",unit:"Prix unitaire",disc:"remise volume",recipes:"Recettes dans le coffret",
+ comp:"Nom de l'entreprise sur l'étiquette",compPh:"Ex. : Atelier Lumière",logo:"Ajouter votre logo (reste sur votre appareil)",col:"Couleur de l'étiquette",
+ msg:"Message sur la carte",msgPh:"Ex. : Merci pour cette année ensemble !",
+ grp:["Livraison groupée","à une adresse à Paris · offerte"],ind:["Envoi individuel","à chaque destinataire · +6 € HT par coffret"],
+ sample:"Recevoir un coffret échantillon gratuit avant de valider",
+ name:"Nom et prénom",mail:"E-mail professionnel",date:"Date de livraison souhaitée",
+ sum:"Votre estimation",ht:"Total HT",ttc:"Total TTC (TVA 20 %)",per:"par coffret HT",ship:"Envoi individuel",lead:"Délai",weeks:"semaines",
+ earliest:"Livraison au plus tôt",xmas:"Pour Noël, commandez avant le 15 octobre.",onq:"indicatif, prix final sur devis",
+ send:"Envoyer ma demande de devis",ok:"Demande reçue !",ref:"Référence du devis",okt:"Dans la vraie version, notre équipe B2B répondrait sous 24 h avec un devis détaillé",oks:" et vous enverrait votre coffret échantillon",print:"Imprimer ou enregistrer en PDF",again:"Modifier ma demande",
+ prev:"Aperçu",card:"Carte message",need:"Merci d'indiquer votre nom et un e-mail professionnel.",
+ fmt:v=>v.toLocaleString("fr-FR",{minimumFractionDigits:v%1?2:0,maximumFractionDigits:2})+" €",loc:"fr-FR"};
+const SEP=EN?": ":" : ",PC=EN?"%":" %";
+const OFF={ess:{min:50,base:22,wk:3,n:9},sig:{min:100,base:30,wk:4,n:12},sur:{min:300,base:35,wk:8,n:12}};
+const RECS=EN?[["classique","Classic"],["dentelle","Crêpe dentelle"],["pistache","Pistachio"],["coco","Coconut"],["cacahuete","Peanut"]]:[["classique","Classique"],["dentelle","Crêpe dentelle"],["pistache","Pistache"],["coco","Coco"],["cacahuete","Cacahuète"]];
+const COLS=["#3B2418","#2F6E8E","#D9773A","#1F1F1F","#7A8C5A"];
+const cf={off:"sig",qty:100,name:"",logo:"",col:COLS[0],msg:"",del:"grp",rec:["classique","dentelle","pistache","coco"],sample:true};
+const host=document.querySelector("#cfg");if(!host)return;
+const opt=(k,a,on)=>`<button type="button" class="opt ${on?"on":""}" data-${k}><span class="rad"></span><span><b>${a[0]}</b>${a[1]}</span></button>`;
+host.innerHTML=`<div class="kick">${EN?"Online configurator":"Configurateur en ligne"}</div><h2 class="sub" style="margin-top:8px">${L.h}</h2><p style="color:#5B4A3E;max-width:720px">${L.sub}</p>
+<form class="cfg" data-form="cfg" novalidate><div class="cfgL">
+ <p class="lbl">${L.s1}</p><div class="cfg3">${Object.keys(OFF).map(k=>opt(`off="${k}"`,L.off[k],cf.off==k)).join("")}</div>
+ <p class="lbl">${L.s2} <span class="small" id="cfmin"></span></p>
+ <div class="qty"><input type="range" id="cfr" min="50" max="1000" step="10" value="100" aria-label="${L.boxes}"><input type="number" id="cfn" min="50" max="5000" value="100" aria-label="${L.boxes}"><span>${L.boxes}</span></div>
+ <div id="cfrec"><p class="lbl">${L.recipes}</p><div class="chips" style="margin:6px 0 0">${RECS.map(([k,l])=>`<button type="button" class="chip ${cf.rec.includes(k)?"on":""}" data-rc="${k}"><span class="r ${k}" style="width:14px;display:inline-block;vertical-align:-2px;margin-right:6px"></span>${l}</button>`).join("")}</div></div>
+ <p class="lbl">${L.s3}</p>
+ <input id="cfc" placeholder="${L.compPh}" aria-label="${L.comp}" maxlength="28">
+ <div class="row2" style="margin-top:8px;align-items:center"><label class="upl"><input type="file" id="cfl" accept="image/*" hidden>＋ ${L.logo}</label><div class="sw" aria-label="${L.col}">${COLS.map((c,i)=>`<button type="button" data-col="${c}" class="${i?"":"on"}" style="background:${c}" aria-label="${L.col} ${i+1}"></button>`).join("")}</div></div>
+ <textarea id="cfm" rows="2" maxlength="120" placeholder="${L.msgPh}" aria-label="${L.msg}" style="margin-top:8px"></textarea>
+ <p class="lbl">${L.s4}</p><div class="cfg2">${opt('del="grp"',L.grp,1)}${opt('del="ind"',L.ind,0)}</div>
+ <label class="small" style="display:flex;gap:8px;align-items:center;margin-top:6px"><input type="checkbox" id="cfs" checked style="min-height:auto">${L.sample}</label>
+ <p class="lbl">${L.s5}</p>
+ <div class="row2"><input id="cfnm" placeholder="${L.name}" aria-label="${L.name}"><input id="cfe" type="email" placeholder="${L.mail}" aria-label="${L.mail}"></div>
+ <label class="small" style="display:block;margin-top:8px">${L.date}<input id="cfd" type="date" style="width:100%;margin-top:4px"></label>
+ <p class="small" id="cferr" style="color:#B3452C;margin-top:8px"></p>
+</div>
+<aside class="cfgR"><p class="lbl" style="margin-top:0">${L.prev}</p><div class="pv" id="pv"></div><div id="sumr"></div><button class="b1" style="width:100%;margin-top:12px">${L.send}</button></aside></form>`;
+const $=s=>host.querySelector(s);
+const unit=()=>{const o=OFF[cf.off];return o.base*(cf.qty>=300?.9:cf.qty>=100?.95:1)};
+const disc=()=>cf.qty>=300?10:cf.qty>=100?5:0;
+const minDate=()=>{const d=new Date();d.setDate(d.getDate()+OFF[cf.off].wk*7);return d};
+const ds=d=>d.toLocaleDateString(L.loc,{day:"numeric",month:"long",year:"numeric"});
+function draw(){const o=OFF[cf.off];
+ $("#cfmin").textContent=`(${L.min} ${o.min} ${L.boxes})`;$("#cfrec").style.display=cf.off=="ess"?"none":"";
+ const lab=cf.logo?`<img src="${cf.logo}" alt="">`:`<span>${(cf.name||"VOTRE LOGO".replace("VOTRE LOGO",EN?"YOUR LOGO":"VOTRE LOGO")).replace(/</g,"&lt;")}</span>`;
+ const mix=(cf.off=="ess"?RECS.map(r=>r[0]):cf.rec.length?cf.rec:["classique"]);const cells=Array.from({length:o.n},(_,i)=>mix[i%mix.length]);
+ $("#pv").innerHTML=`<div class="pvbox"><div class="pvlid" style="background:${cf.col}"><div class="pvlab">${lab}</div><small>La Fabrique du Rocher</small></div><div class="pvtray" style="grid-template-columns:repeat(${o.n==9?3:4},1fr)">${cells.map(c=>`<span class="r ${c}"></span>`).join("")}</div></div><div class="pvcard"><b>${L.card}</b>${(cf.msg||L.msgPh).replace(/</g,"&lt;")}</div>`;
+ const u=unit(),sh=cf.del=="ind"?6:0,ht=cf.qty*(u+sh);
+ $("#sumr").innerHTML=`<div class="tot"><span>${cf.qty} × ${L.off[cf.off][0]}</span><span>${L.fmt(+(cf.qty*u).toFixed(2))}</span></div>`+
+ `<div class="tot small"><span>${L.unit} ${L.fmt(+u.toFixed(2))} ${L.per}${disc()?` · −${disc()}${PC} ${L.disc}`:""}</span></div>`+
+ (sh?`<div class="tot"><span>${L.ship}</span><span>${L.fmt(cf.qty*sh)}</span></div>`:"")+
+ `<div class="tot" style="font-weight:800;font-size:18px;margin-top:6px"><span>${L.ht}</span><span>${L.fmt(+ht.toFixed(2))}</span></div><div class="tot small"><span>${L.ttc}</span><span>${L.fmt(+(ht*1.2).toFixed(2))}</span></div>`+
+ (cf.off=="sur"?`<p class="small" style="margin-top:4px">${L.onq}</p>`:"")+
+ `<p class="note" style="margin-top:10px">${L.lead}${SEP}${cf.off=="sur"?"6–8":o.wk} ${L.weeks} · ${L.earliest}${SEP}<b>${ds(minDate())}</b><br>${L.xmas}</p>`;}
+function setQty(v,fromRange){const o=OFF[cf.off];cf.qty=Math.max(o.min,Math.min(5000,Math.round(+v||o.min)));if(!fromRange)$("#cfr").value=Math.min(1000,cf.qty);$("#cfn").value=cf.qty;draw()}
+host.addEventListener("click",e=>{const t=e.target.closest("button");if(!t||!host.contains(t))return;const d=t.dataset;
+ if(d.off){cf.off=d.off;host.querySelectorAll("[data-off]").forEach(b=>b.classList.toggle("on",b==t));$("#cfr").min=OFF[cf.off].min;setQty(Math.max(cf.qty,OFF[cf.off].min))}
+ else if(d.del){cf.del=d.del;host.querySelectorAll("[data-del]").forEach(b=>b.classList.toggle("on",b==t));draw()}
+ else if(d.rc){const i=cf.rec.indexOf(d.rc);if(i>=0&&cf.rec.length>1)cf.rec.splice(i,1);else if(i<0)cf.rec.push(d.rc);host.querySelectorAll("[data-rc]").forEach(b=>b.classList.toggle("on",cf.rec.includes(b.dataset.rc)));draw()}
+ else if(d.col){cf.col=d.col;host.querySelectorAll("[data-col]").forEach(b=>b.classList.toggle("on",b==t));draw()}
+ else if(d.print!==undefined)window.print();
+ else if(d.again!==undefined){$(".cfgdone").remove();$(".cfg").style.display=""}});
+$("#cfr").addEventListener("input",e=>setQty(e.target.value,1));
+$("#cfn").addEventListener("change",e=>setQty(e.target.value));
+$("#cfc").addEventListener("input",e=>{cf.name=e.target.value.trim();draw()});
+$("#cfm").addEventListener("input",e=>{cf.msg=e.target.value.trim();draw()});
+$("#cfs").addEventListener("change",e=>cf.sample=e.target.checked);
+$("#cfl").addEventListener("change",e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{cf.logo=r.result;draw()};r.readAsDataURL(f)});
+$("#cfd").min=minDate().toISOString().slice(0,10);
+host.querySelector("form").addEventListener("submit",e=>{e.preventDefault();e.stopImmediatePropagation();
+ const nm=$("#cfnm").value.trim(),em=$("#cfe").value.trim();if(!nm||!/^\S+@\S+\.\S+$/.test(em)){$("#cferr").textContent=L.need;return}$("#cferr").textContent="";
+ const ref="LFR-B2B-"+String(100+Math.floor(Math.random()*900)),u=unit(),ht=cf.qty*(u+(cf.del=="ind"?6:0));
+ const dd=$("#cfd").value?ds(new Date($("#cfd").value)):ds(minDate());
+ $(".cfg").style.display="none";
+ host.insertAdjacentHTML("beforeend",`<div class="cfgdone panel"><div class="check" style="margin:0 0 6px">✓</div><h2>${L.ok}</h2><p>${L.ref}${SEP}<b>${ref}</b></p>
+ <div class="tot"><span>${cf.qty} × ${L.off[cf.off][0]} (${L.off[cf.off][1]})</span><span>${L.fmt(+ht.toFixed(2))} ${EN?"excl. VAT":"HT"}</span></div>
+ <div class="tot small"><span>${cf.del=="ind"?L.ind[0]:L.grp[0]} · ${dd}</span><span>${cf.name||""}</span></div>
+ <p>${L.okt}${cf.sample?L.oks:""}. ${EN?"Nothing is actually sent: this is a prototype.":"Rien n'est réellement envoyé : c'est un prototype."}</p>
+ <div class="btns"><button type="button" class="b1" data-print>${L.print}</button><button type="button" class="b2" data-again>${L.again}</button></div></div>`)},true);
+// offer cards: "choose" buttons
+document.querySelectorAll(".offer").forEach((c,i)=>{const k=["ess","sig","sur"][i];c.insertAdjacentHTML("beforeend",`<button type="button" class="b2" style="margin-top:auto" data-pick="${k}">${EN?"Choose this box":"Choisir ce coffret"}</button>`)});
+document.addEventListener("click",e=>{const t=e.target.closest("[data-pick]");if(!t)return;host.querySelector(`[data-off="${t.dataset.pick}"]`).click();host.scrollIntoView({behavior:"smooth"})});
+draw();
+})();
 
 </script>
 </body></html>
